@@ -1,0 +1,63 @@
+<odoo>
+    <record id="view_bar_depreciation_tree" model="ir.ui.view">
+        <field name="name">bar.asset.depreciation.tree</field>
+        <field name="model">bar.asset.depreciation</field>
+        <field name="arch" type="xml">
+            <tree string="Bảng kê khấu hao">
+                <field name="depreciation_date"/>
+                <field name="asset_id"/>
+                <field name="employee_id"/>
+                <field name="depreciation_duration"/>
+                <field name="purchase_value" sum="Tổng nguyên giá"/>
+                <field name="monthly_depreciation" sum="Tổng khấu hao"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_bar_depreciation_form" model="ir.ui.view">
+        <field name="name">bar.asset.depreciation.form</field>
+        <field name="model">bar.asset.depreciation</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_ask_ai_advice" 
+                            string="AI Tư vấn khấu hao" 
+                            type="object" 
+                            class="oe_highlight" 
+                            icon="fa-magic"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Thông tin tài sản">
+                            <field name="asset_id"/>
+                            <field name="depreciation_date"/>
+                            <field name="employee_id"/>
+                        </group>
+                        <group string="Hạch toán">
+                            <field name="purchase_value"/>
+                            <field name="depreciation_duration"/>
+                            <field name="monthly_depreciation" style="font-weight: bold; color: #d9534f;"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Trợ lý AI" name="ai_assistant">
+                            <group>
+                                <field name="ai_analysis" widget="html" placeholder="Bấm nút 'AI Tư vấn' để xem phân tích..."/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_bar_depreciation" model="ir.actions.act_window">
+        <field name="name">Khấu hao tài sản</field>
+        <field name="res_model">bar.asset.depreciation</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_finance_root" name="Quản lý Tài chính" sequence="30"/>
+    <menuitem id="menu_depreciation_child" name="Hạch toán Khấu hao" parent="menu_finance_root" action="action_bar_depreciation"/>
+</odoo>

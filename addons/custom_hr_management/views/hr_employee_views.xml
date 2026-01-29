@@ -1,0 +1,52 @@
+<odoo>
+    <record id="view_custom_hr_employee_tree" model="ir.ui.view">
+        <field name="name">custom.hr.employee.tree</field>
+        <field name="model">custom.hr.employee</field>
+        <field name="arch" type="xml">
+            <tree string="Danh sách nhân viên">
+                <field name="employee_code"/>
+                <field name="name"/>
+                <field name="department"/>
+                <field name="phone"/>
+                <field name="email"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_custom_hr_employee_form" model="ir.ui.view">
+        <field name="name">custom.hr.employee.form</field>
+        <field name="model">custom.hr.employee</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <field name="image" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1><field name="name" placeholder="VD: Nguyễn Văn A"/></h1>
+                    </div>
+                    <group>
+                        <group string="Thông tin cá nhân">
+                            <field name="employee_code"/>
+                            <field name="birthday"/>
+                            <field name="gender"/>
+                        </group>
+                        <group string="Liên hệ &amp; Công việc">
+                            <field name="department"/>
+                            <field name="phone"/>
+                            <field name="email"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_custom_hr_employee" model="ir.actions.act_window">
+        <field name="name">Nhân viên Quán Bar</field>
+        <field name="res_model">custom.hr.employee</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_custom_hr_root" name="Quản lý Nhân sự" sequence="1"/>
+    <menuitem id="menu_custom_hr_employee" name="Nhân viên" parent="menu_custom_hr_root" action="action_custom_hr_employee"/>
+</odoo>

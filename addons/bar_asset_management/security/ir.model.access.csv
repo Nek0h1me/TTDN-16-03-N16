@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_bar_asset,bar_asset,model_bar_asset,base.group_user,1,1,1,1
+access_bar_asset_category,bar_asset_category,model_bar_asset_category,base.group_user,1,1,1,1
